@@ -78,6 +78,7 @@ export interface PublicReservation {
   visManaged?: boolean;
   visDeadline?: string;
   visPendingVerification?: boolean;
+  paymentSubmitted?: boolean;
 }
 
 export interface Note {
