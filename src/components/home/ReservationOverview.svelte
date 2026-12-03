@@ -217,7 +217,6 @@
     {#if !loading && !failed && !closed && !scheduled && days.length}
       <div class="dates-heading">
         <h3><CalendarDays size={18} aria-hidden="true" />{t('availabilityDates')}</h3>
-        {#if paidOnly}<span>{t('calendarPaidLegend')}</span>{/if}
       </div>
       <ul class="date-list">
         {#each days as day (day.date)}
@@ -231,7 +230,7 @@
             >
               <span>{dateLabel(day.date)}</span>
               <strong>{day.blocked ? t('quotaFull') : t(paidOnly ? 'calendarQueueOpen' : 'quotaAvailable')}</strong>
-              {#if paidOnly}<small>{day.quota}/{capacityForDate(day.date)}</small>{/if}
+              {#if paidOnly}<small>{tc('calendarPaidTables', { paid: day.quota, total: capacityForDate(day.date) })}</small>{/if}
             </button>
           </li>
         {/each}
@@ -353,8 +352,9 @@
     gap: 1rem;
   }
   h2 {
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.4vw, 3rem);
+    font-weight: 550;
     margin-top: 0.5rem;
     line-height: 1.4;
   }
@@ -547,10 +547,6 @@
     font-size: 1rem;
     font-weight: 600;
   }
-  .dates-heading > span {
-    color: var(--app-text-secondary);
-    font-size: 0.8rem;
-  }
   .date-list {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -575,7 +571,15 @@
     font-size: 0.9rem;
   }
   .date-card strong { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.45; }
-  .date-card small { font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+  .date-card small {
+    justify-self: center;
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
   .date-card[data-full='true'] { background: #f6ece7; border-color: #dfc7bb; color: #7e3327; }
   .date-card[data-full='true'] strong { font-size: clamp(1.5rem, 2.5vw, 1.95rem); }
   :global(.dark) .date-card { background: #203f30; border-color: #547861; color: #c0f2cf; }

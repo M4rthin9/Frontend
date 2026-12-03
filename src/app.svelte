@@ -66,11 +66,11 @@
   <DevBanner />
 
   {#if router.route === 'home'}
-    <header class="border-b border-border-subtle bg-surface">
+    <header class="border-b border-[#a99568] bg-surface">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
         <div class="flex min-w-0 items-center gap-2.5">
           <img src="/cida-logo-64.webp" alt="" width="32" height="32" />
-          <span class="min-w-0 text-sm font-medium leading-tight">{t('appName')}</span>
+          <span class="min-w-0 font-display text-sm font-semibold leading-snug sm:text-lg">{t('appName')}</span>
         </div>
         <div class="shrink-0"><LangSwitcher /></div>
       </div>

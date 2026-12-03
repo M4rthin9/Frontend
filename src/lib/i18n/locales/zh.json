@@ -1,5 +1,5 @@
 {
-  "calendarPaidLegend": "已付款桌数 / 总桌数",
+  "calendarPaidTables": "已付款 {paid} 桌，共 {total} 桌",
   "calendarQueueOpen": "可排队",
   "queueGuideTitle": "预约探访并查询 VIS 排队状态",
   "queueGuideDescription": "选择日期并提交申请，然后用 VIS 编号查询排队进度、付款或重新选择日期。",

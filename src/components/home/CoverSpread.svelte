@@ -265,7 +265,7 @@
     white-space: normal;
   }
   .booking-action.ct-btn-orange {
-    background: #ebd7aa;
+    background: linear-gradient(110deg, #f6e6bb, #dec38d);
     color: #1c3026;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -306,7 +306,35 @@
       background: var(--app-bg-subtle);
     }
   }
+  #home-cover {
+    max-width: 100rem;
+    margin-inline: auto;
+    border-bottom: 1px solid #aa905b;
+  }
+  .photo-page::after {
+    content: '';
+    position: absolute;
+    inset: clamp(0.65rem, 1.3vw, 1.5rem);
+    border: 1px solid rgb(250 243 216 / 65%);
+    box-shadow: 0 0 0 1px rgb(56 48 28 / 18%);
+    pointer-events: none;
+  }
+  @media (min-width: 1024px) {
+    #home-cover {
+      width: calc(100% - 3rem);
+      margin-block: 1.5rem 2rem;
+      box-shadow: 0 18px 38px -28px #18281ecc;
+    }
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0.55rem;
+    border: 1px solid rgb(224 199 146 / 30%);
+    pointer-events: none;
+  }
   .cover {
+    background-color: #10271f;
     /* A faint highlight where the black page rises from the spine. */
     background-image:
       radial-gradient(ellipse at 100% 0%, rgba(171, 188, 137, 0.12), transparent 65%),

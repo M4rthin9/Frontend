@@ -1,5 +1,5 @@
 {
-  "calendarPaidLegend": "ยอดชำระแล้ว / โต๊ะทั้งหมด",
+  "calendarPaidTables": "จ่ายแล้ว {paid} จาก {total} โต๊ะ",
   "calendarQueueOpen": "เปิดรับคิว",
   "queueGuideTitle": "วิธีจองเยี่ยมและติดตามคิว VIS",
   "queueGuideDescription": "เลือกวัน ส่งคำขอ และใช้เลข VIS เพื่อตรวจสอบคิว ชำระเงิน หรือเลือกวันใหม่",

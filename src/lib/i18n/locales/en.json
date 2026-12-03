@@ -1,5 +1,5 @@
 {
-  "calendarPaidLegend": "Paid tables / total",
+  "calendarPaidTables": "Paid: {paid} of {total} tables",
   "calendarQueueOpen": "Join queue",
   "queueGuideTitle": "Book a visit and follow your VIS queue",
   "queueGuideDescription": "Choose a date, submit your request and use your VIS reference to track the queue, pay or choose another date.",

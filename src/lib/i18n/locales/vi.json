@@ -1,5 +1,5 @@
 {
-  "calendarPaidLegend": "Bàn đã thanh toán / tổng số",
+  "calendarPaidTables": "Đã trả {paid}/{total} bàn",
   "calendarQueueOpen": "Nhận xếp hàng",
   "queueGuideTitle": "Đăng ký thăm và theo dõi hàng chờ VIS",
   "queueGuideDescription": "Chọn ngày, gửi yêu cầu rồi dùng mã VIS để theo dõi hàng chờ, thanh toán hoặc chọn ngày khác.",

@@ -24,6 +24,7 @@ const allFull = Object.fromEntries(
 async function fixture({
   width = 1440,
   full = false,
+  paidQueue = false,
   closed = false,
   scheduled = '',
   settingsError = false,
@@ -84,7 +85,7 @@ async function fixture({
     if (body.action === 'getCountsByDate')
       data = state.countsError
         ? { status: 'error', message: 'unavailable' }
-        : { status: 'ok', counts: state.counts };
+        : { status: 'ok', counts: state.counts, visWaitlist: paidQueue };
     if (body.action === 'getTableCountsByDate')
       data = { status: 'ok', counts: {}, perDay: 10, holdMinutes: 60, enabled: true };
     await route.fulfill({ json: data, headers });
@@ -141,6 +142,15 @@ try {
     await panel.locator('.status').filter({ hasText: 'ยังจองได้' }).waitFor();
     await panel.getByRole('button', { name: 'เลือกวันและจอง', exact: true }).click();
     assert.equal(new URL(page.url()).hash, '#/booking');
+    await context.close();
+  }
+  for (const width of [390, 1440]) {
+    const { context, panel } = await fixture({ width, paidQueue: true });
+    for (const n of [0, 17, 20]) {
+      await panel.getByText(`จ่ายแล้ว ${n} จาก 20 โต๊ะ`, { exact: true }).first().waitFor();
+    }
+    await panel.getByRole('button', { name: 'จองโต๊ะ · บุคคลภายนอก', exact: true }).click();
+    assert.equal(await panel.locator('.date-card small').count(), 0);
     await context.close();
   }
   for (const scenario of [
