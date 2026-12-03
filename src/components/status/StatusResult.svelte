@@ -42,6 +42,7 @@
   let notes = $state<Note[]>([]);
   let showPayment = $state(false);
   let submittedVis = $state(false);
+  let submittedSlip = $state(false);
   const verifyingVis = $derived(submittedVis || booking.visPendingVerification === true);
   const visTimeLeft = $derived(booking.visDeadline ? Math.max(0, Date.parse(booking.visDeadline) - ui.now) : 0);
   const visCountdown = $derived([Math.floor(visTimeLeft / 3600000), Math.floor(visTimeLeft / 60000) % 60, Math.floor(visTimeLeft / 1000) % 60].map(n => String(n).padStart(2, '0')).join(':'));
@@ -236,7 +237,11 @@
     isTable && TABLE_NO_CHANGES_AGREEMENT_VERSIONS.includes(booking.tableAgreementVersion ?? ''),
   );
   const showCancelBtn = $derived(
-    !changesLocked && !['ยกเลิก', 'เสร็จสิ้น', 'คืนเงินแล้ว'].includes(normalized),
+    !changesLocked &&
+      !submittedSlip &&
+      !verifyingVis &&
+      booking.paymentSubmitted !== true &&
+      !['ยกเลิก', 'ชำระแล้ว', 'เสร็จสิ้น', 'คืนเงินแล้ว'].includes(normalized),
   );
 
   function resetCancel(): void {
@@ -480,7 +485,7 @@
   {/if}
   {#if showPayment && paymentEnabled && !verifyingVis && (!booking.visManaged || visTimeLeft > 0)}
     <div bind:this={paymentPanel} class="booking-app w-full !pb-0">
-      <PaymentForm {booking} {onpaid} onpending={() => { submittedVis = true; showPayment = false; }} oncancel={() => (showPayment = false)} />
+      <PaymentForm {booking} {onpaid} onsubmitted={() => (submittedSlip = true)} onpending={() => { submittedVis = true; showPayment = false; }} oncancel={() => (showPayment = false)} />
     </div>
   {/if}
 
