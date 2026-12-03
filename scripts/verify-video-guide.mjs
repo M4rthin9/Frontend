@@ -88,7 +88,7 @@ const captions = fs.readFileSync(
   'utf8',
 );
 assert.match(captions, /^WEBVTT\r?\n/);
-assert.match(captions, /2–3/);
+assert.match(captions, /เก็บเลขอ้างอิง VIS/);
 assert.match(captions, /VIS/);
 console.log(
   'Video assets/captions verified; media/ranges bypass service-worker caching; application caching preserved.',

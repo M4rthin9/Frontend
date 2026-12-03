@@ -32,25 +32,19 @@
   <div class="video-inner">
     <div class="video-copy">
       <p class="ct-label"><Play size={17} aria-hidden="true" />{t('visVideoEyebrow')}</p>
-      <h2 id="vis-video-title">{t('visVideoTitle')}</h2>
-      <p class="video-description">{t('visVideoDescription')}</p>
+      <h2 id="vis-video-title">{t('queueGuideTitle')}</h2>
+      <p class="video-description">{t('queueGuideDescription')}</p>
       <p class="video-meta">
         {VIS_GUIDE_VIDEO.duration} <span aria-hidden="true">·</span>
         {t('visVideoLanguage')}
       </p>
-      <ol>
-        {#each [1, 2, 3] as step (step)}
-          <li><span aria-hidden="true">{step}</span>{t(`visVideoStep${step}`)}</li>
-        {/each}
-      </ol>
-      <p class="video-approval">{t('afterSubmitText')}</p>
       <div class="video-actions">
         <button type="button" class="ct-btn ct-btn-ink" onclick={() => navigate('booking')}
           >{t('homeCtaVisit')}<ArrowRight size={19} aria-hidden="true" /></button
         >
         <a
           href={VIS_GUIDE_VIDEO.src}
-          download="vis-reservation-qr-guide-th.mp4"
+          download="vis-reservation-guide-th.mp4"
           class="video-download"><Download size={17} aria-hidden="true" />{t('visVideoDownload')}</a
         >
       </div>
@@ -62,7 +56,7 @@
         playsinline
         preload="none"
         poster={VIS_GUIDE_VIDEO.poster}
-        aria-label={t('visVideoTitle')}
+        aria-label={t('queueGuideTitle')}
         onerror={() => (failed = true)}
       >
         <source src={VIS_GUIDE_VIDEO.src} type="video/mp4" onerror={() => (failed = true)} />
@@ -133,39 +127,6 @@
     margin-top: 1rem;
     color: var(--app-text-secondary);
     font-size: 0.875rem;
-  }
-  ol {
-    display: grid;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-    margin: 1.75rem 0;
-  }
-  li {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    font-size: 0.95rem;
-    color: var(--ct-ink);
-  }
-  li span {
-    flex: 0 0 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--primary);
-    color: #fff;
-    font-size: 0.8rem;
-  }
-  .video-approval {
-    max-width: 38rem;
-    padding: 0.9rem 1rem;
-    border-left: 3px solid var(--accent);
-    background: var(--app-bg-subtle);
-    color: var(--app-text-secondary);
-    font-size: 0.875rem;
-    line-height: 1.8;
   }
   .video-actions {
     display: flex;

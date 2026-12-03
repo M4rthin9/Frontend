@@ -1,4 +1,8 @@
 {
+  "calendarPaidLegend": "ยอดชำระแล้ว / โต๊ะทั้งหมด",
+  "calendarQueueOpen": "เปิดรับคิว",
+  "queueGuideTitle": "วิธีจองเยี่ยมและติดตามคิว VIS",
+  "queueGuideDescription": "เลือกวัน ส่งคำขอ และใช้เลข VIS เพื่อตรวจสอบคิว ชำระเงิน หรือเลือกวันใหม่",
   "bookingSpecialRounds": "นับถอยหลังเปิดจองรอบพิเศษ",
   "bookingSpecialVisit": "รอบเข้าใช้บริการวันที่ {date}",
   "bookingSpecialOpens": "เริ่มรับจอง {at} (เวลาประเทศไทย)",

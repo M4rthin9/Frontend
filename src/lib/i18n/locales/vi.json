@@ -1,4 +1,8 @@
 {
+  "calendarPaidLegend": "Bàn đã thanh toán / tổng số",
+  "calendarQueueOpen": "Nhận xếp hàng",
+  "queueGuideTitle": "Đăng ký thăm và theo dõi hàng chờ VIS",
+  "queueGuideDescription": "Chọn ngày, gửi yêu cầu rồi dùng mã VIS để theo dõi hàng chờ, thanh toán hoặc chọn ngày khác.",
   "bookingSpecialRounds": "Đếm ngược mở đặt chỗ đợt đặc biệt",
   "bookingSpecialVisit": "Ngày đến: {date}",
   "bookingSpecialOpens": "Mở đặt chỗ lúc {at} (giờ Thái Lan)",

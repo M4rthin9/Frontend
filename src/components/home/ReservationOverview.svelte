@@ -198,7 +198,6 @@
       <div>
         <p class="ct-label">{t('availabilityEyebrow')}</p>
         <h2 id="availability-title">{t('availabilityTitle')}</h2>
-        <p class="intro">{t('availabilityIntro')}</p>
       </div>
       <button class="refresh" type="button" onclick={retry} disabled={refreshing}>
         <RefreshCw size={16} aria-hidden="true" />
@@ -215,6 +214,29 @@
       >
     </div>
 
+    {#if !loading && !failed && !closed && !scheduled && days.length}
+      <div class="dates-heading">
+        <h3><CalendarDays size={18} aria-hidden="true" />{t('availabilityDates')}</h3>
+        {#if paidOnly}<span>{t('calendarPaidLegend')}</span>{/if}
+      </div>
+      <ul class="date-list">
+        {#each days as day (day.date)}
+          <li>
+            <button
+              type="button"
+              class="date-card"
+              data-full={day.blocked}
+              disabled={day.blocked}
+              onclick={() => book(day.date)}
+            >
+              <span>{dateLabel(day.date)}</span>
+              <strong>{day.blocked ? t('quotaFull') : t(paidOnly ? 'calendarQueueOpen' : 'quotaAvailable')}</strong>
+              {#if paidOnly}<small>{day.quota}/{capacityForDate(day.date)}</small>{/if}
+            </button>
+          </li>
+        {/each}
+      </ul>
+    {/if}
     <div class="summary-grid">
       <div class="current-card" data-tone={tone}>
         <p class="card-label">{t('availabilityCurrent')}</p>
@@ -281,35 +303,6 @@
       </div>
     </div>
 
-    {#if !loading && !failed && !closed && !scheduled && days.length}
-      <div class="dates-heading">
-        <h3><CalendarDays size={18} aria-hidden="true" />{t('availabilityDates')}</h3>
-        <span>{t('availabilitySeparatePools')}</span>
-      </div>
-      <ul class="date-list">
-        {#each days as day (day.date)}
-          <li>
-            <button
-              type="button"
-              class="date-card"
-              data-full={day.blocked}
-              disabled={day.blocked}
-              onclick={() => book(day.date)}
-            >
-              <span>{dateLabel(day.date)}</span>
-              <strong
-                >{paidOnly ? `ยืนยันชำระแล้ว ${day.quota}/${capacityForDate(day.date)} โต๊ะ · ${day.blocked ? 'คิวเต็ม' : 'เปิดรับคิว'}` : day.blocked
-                  ? t('availabilityFull')
-                  : tc('availabilityLeft', {
-                      n: Math.max(0, capacityForDate(day.date) - day.quota),
-                      unit: t(mode === 'visit' ? 'availabilityVisitUnit' : 'availabilityTableUnit'),
-                    })}</strong
-              >
-            </button>
-          </li>
-        {/each}
-      </ul>
-    {/if}
     <p class="freshness">
       {updated && !failed
         ? tc('availabilityUpdated', {
@@ -325,7 +318,7 @@
     </p>
     <PushOptIn kind="opening" align="start" />
 
-    <details class="rules" open>
+    <details class="rules">
       <summary>{t('availabilityRules')}</summary>
       <ol>
         {#each rules as rule (rule)}<li>{rule}</li>{/each}
@@ -364,11 +357,6 @@
     font-weight: 700;
     margin-top: 0.5rem;
     line-height: 1.4;
-  }
-  .intro {
-    color: var(--app-text-secondary);
-    margin-top: 0.4rem;
-    font-size: 0.95rem;
   }
   .refresh {
     display: flex;
@@ -569,41 +557,30 @@
     gap: 0.6rem;
     list-style: none;
     padding: 0;
-    margin-top: 0.8rem;
+    margin: 0.8rem 0 1.5rem;
   }
   .date-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    display: grid;
+    align-content: center;
+    gap: 0.12rem;
     width: 100%;
+    min-height: 6.25rem;
     height: 100%;
-    padding: 1rem 0.8rem;
-    border: 1px solid var(--app-border-subtle);
-    border-radius: 0.5rem;
-    background: var(--surface);
-    text-align: left;
-    font-size: 0.85rem;
+    padding: 0.75rem;
+    border: 1px solid #a9cdb4;
+    border-radius: 0.6rem;
+    background: #e7f3e9;
+    color: #154f32;
+    text-align: center;
+    font-size: 0.9rem;
   }
-  .date-card strong {
-    color: #15803d;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-  .date-card[data-full='true'] {
-    border-style: dashed;
-  }
-  .date-card[data-full='true'] strong {
-    color: #b91c1c;
-  }
-  :global(.dark) .date-card strong {
-    color: #86efac;
-  }
-  :global(.dark) .date-card[data-full='true'] strong {
-    color: #fca5a5;
-  }
-  .date-card:not(:disabled):hover {
-    border-color: var(--ct-orange);
-  }
+  .date-card strong { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.45; }
+  .date-card small { font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+  .date-card[data-full='true'] { background: #f6ece7; border-color: #dfc7bb; color: #7e3327; }
+  .date-card[data-full='true'] strong { font-size: clamp(1.5rem, 2.5vw, 1.95rem); }
+  :global(.dark) .date-card { background: #203f30; border-color: #547861; color: #c0f2cf; }
+  :global(.dark) .date-card[data-full='true'] { background: #3c302d; border-color: #715953; color: #ffd3c5; }
+  .date-card:not(:disabled):hover { box-shadow: inset 0 0 0 1px currentColor; }
   .freshness {
     margin: 1rem 0;
     font-size: 0.75rem;

@@ -107,6 +107,9 @@ try {
     assert.equal(await panel.getByRole('button', { name: /14 ต.ค./ }).isDisabled(), true);
     assert.match(await panel.locator('.next-time').innerText(), /13 ตุลาคม 2569.*07:00/);
     assert.match(await panel.locator('.opening-dates').innerText(), /2 พ.ย./);
+    assert.equal(await panel.locator('.date-card:disabled strong').first().innerText(), 'เต็ม');
+    assert.equal(await panel.locator('.date-card:enabled strong').first().innerText(), 'ว่าง');
+    await panel.locator('.rules summary').click();
     assert.match(await panel.locator('.rules').innerText(), /20 รายการ\s*ต่อวัน/);
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
