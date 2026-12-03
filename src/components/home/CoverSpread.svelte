@@ -40,10 +40,10 @@
   // ("ชำระเงินหลังได้รับการอนุมัติ" stays whole).
   const subPhrases = $derived(t('heroSub').split(' · '));
 
-  function toDates(): void {
+  function jumpTo(id: string): void {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document
-      .getElementById('reservation-overview')
+      .getElementById(id)
       ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
@@ -95,7 +95,7 @@
     class="ct-black cover relative z-10 flex flex-col justify-between gap-8 px-6 pb-10 pt-12 sm:px-10 lg:order-2 lg:px-14 lg:pb-14 lg:pt-14 xl:px-20"
   >
     <div>
-      <div data-line class="flex items-center gap-3">
+      <div data-line class="flex items-center gap-3 border-b border-white/20 pb-5">
         <img
           src="/cida-logo-128.webp"
           width="40"
@@ -132,7 +132,7 @@
           <CalendarDays class="h-7 w-7 shrink-0" aria-hidden="true" />
           <span class="min-w-0 flex-1">
             <span class="booking-action-title">{t('homeCtaVisit')}</span>
-            <span class="booking-action-description">{t('guideVisitTitle')}</span>
+            <span class="booking-action-description">{t('guideVisitDesc')}</span>
           </span>
           <ArrowRight class="ct-nudge h-5 w-5 shrink-0" aria-hidden="true" />
         </button>
@@ -144,7 +144,7 @@
           <UtensilsCrossed class="h-7 w-7 shrink-0" aria-hidden="true" />
           <span class="min-w-0 flex-1">
             <span class="booking-action-title">{t('btnTableBook')}</span>
-            <span class="booking-action-description">{t('tblOutsideGuestsOnly')}</span>
+            <span class="booking-action-description">{t('guideTableDesc')}</span>
             {#if ui.publicSettingsLoaded && !ui.tableBookingOpen}
               <span class="booking-action-status"
                 >{ui.tableBookingScheduled ? t('tblCountdownTitle') : t('tblClosedTitle')}</span
@@ -182,11 +182,14 @@
           </span>
           <span class="text-text-secondary">{t(statusKey)}</span>
         </span>
-        <button type="button" class="ct-link" onclick={() => navigate('status')}>
+        <button type="button" class="ct-link" onclick={() => jumpTo('home-guide')}>
+          <ArrowDown class="h-4 w-4" aria-hidden="true" />{t('guideLabel')}
+        </button>
+        <button type="button" class="ct-link" onclick={() => jumpTo('home-status')}>
           <Search class="h-4 w-4" aria-hidden="true" />{t('btnStatus')}
         </button>
-        <button type="button" class="ct-link" onclick={toDates}>
-          <ArrowDown class="h-4 w-4" aria-hidden="true" />{t('availabilityCheck')}
+        <button type="button" class="ct-link" onclick={() => jumpTo('reservation-overview')}>
+          <ArrowDown class="h-4 w-4" aria-hidden="true" />{t('ctChDates')}
         </button>
       </div>
 
@@ -256,10 +259,19 @@
     justify-content: space-between;
     gap: 0.85rem;
     padding: 1rem 1.25rem;
-    border: 2px solid transparent;
-    border-radius: 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
     text-align: left;
     white-space: normal;
+  }
+  .booking-action.ct-btn-orange {
+    background: #ebd7aa;
+    color: #1c3026;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .booking-action.ct-btn-orange:not(:disabled):hover {
+      background: #f6e7c6;
+    }
   }
   .booking-action-title {
     display: block;
@@ -277,7 +289,7 @@
   .booking-action-table {
     background: var(--ct-paper);
     color: var(--ct-ink);
-    border-color: var(--ct-orange);
+    border-color: var(--app-border-strong);
   }
   .booking-action-status {
     display: inline-block;
@@ -297,7 +309,7 @@
   .cover {
     /* A faint highlight where the black page rises from the spine. */
     background-image:
-      radial-gradient(ellipse at 100% 0%, rgba(13, 148, 136, 0.16), transparent 65%),
+      radial-gradient(ellipse at 100% 0%, rgba(171, 188, 137, 0.12), transparent 65%),
       linear-gradient(90deg, rgba(255, 255, 255, 0.07), transparent 3%);
   }
   /* "CHEF TABLE" in Tinos Bold caps is about 6.8em wide: size it to fill the
@@ -305,8 +317,10 @@
   /* The programme's name in two lines, sized to the page's text column: its
      longer line is about 10.5em wide in Kanit Bold. */
   .masthead {
+    font-family: var(--font-display);
+    font-weight: 550;
     font-size: min(calc((100vw - 3rem) / 10.8), 3.4rem);
-    line-height: 1.12;
+    line-height: 1.32;
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
@@ -326,9 +340,9 @@
     }
   }
   .line-chip {
-    background: #06c755;
-    color: #0b2416;
-    box-shadow: 0 14px 30px -16px rgba(6, 199, 85, 0.75);
+    border: 1px solid var(--app-border-subtle);
+    background: var(--surface);
+    color: var(--app-text);
     transition: transform 160ms var(--ct-ease);
   }
   .line-chip:active {
@@ -388,7 +402,8 @@
   }
 
   .tagline {
-    color: var(--ct-ink);
+    color: #21332a;
+    font-family: var(--font-display);
     font-size: clamp(1.6rem, 6.4vw, 2.4rem);
     line-height: 1.22;
   }

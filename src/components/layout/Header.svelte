@@ -18,13 +18,13 @@
 </script>
 
 <header
-  class="sticky top-0 z-40 border-b border-border-subtle bg-surface/80 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/80 shadow-sm"
+  class="sticky top-0 z-40 border-b border-border-subtle bg-surface/80 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/80"
 >
   <div
     aria-hidden="true"
     class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-200/40 to-transparent"
   ></div>
-  <div class="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4 sm:px-6">
+  <div class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
     <button
       type="button"
       class="flex items-center gap-2.5 transition-opacity hover:opacity-80"
@@ -38,9 +38,9 @@
         width="64"
         height="64"
         alt={t('textHeader1')}
-        class="h-9 w-9 rounded-full object-cover ring-2 ring-border-subtle"
+        class="h-9 w-9 rounded-full object-cover ring-1 ring-border-subtle"
       />
-      <span class="hidden text-sm font-bold text-text-primary sm:block">{t('appName')}</span>
+      <span class="hidden font-display text-base font-semibold text-text-primary sm:block">{t('appName')}</span>
     </button>
 
     <nav class="ml-auto flex items-center gap-1" aria-label={t('textHeader2')}>

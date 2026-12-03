@@ -65,9 +65,19 @@
 <div class="flex min-h-screen flex-col bg-background">
   <DevBanner />
 
-  <div class="fixed right-4 top-4 z-50">
-    <LangSwitcher />
-  </div>
+  {#if router.route === 'home'}
+    <header class="border-b border-border-subtle bg-surface">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <img src="/cida-logo-64.webp" alt="" width="32" height="32" />
+          <span class="min-w-0 text-sm font-medium leading-tight">{t('appName')}</span>
+        </div>
+        <div class="shrink-0"><LangSwitcher /></div>
+      </div>
+    </header>
+  {:else}
+    <div class="fixed right-4 top-4 z-50"><LangSwitcher /></div>
+  {/if}
 
   <main class="flex-1">
     {#key router.route}

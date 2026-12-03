@@ -61,9 +61,8 @@
   <CoverSpread />
   <VisQueueAnnouncement />
   <div class="mx-auto w-full max-w-6xl px-4 sm:px-6"><SpecialOpeningCountdown /></div>
-  <ReservationOverview />
-  <VisitVideo />
   <VisitGuide />
+  <ReservationOverview />
 
   <!-- Announcements stay reachable on the page when the popup is off or was dismissed. -->
   {#if hasNews}
@@ -115,8 +114,9 @@
   {/if}
 
   <HomeStatusCheck />
-  <VisitSteps />
   <SetTable />
+  <VisitSteps />
+  <VisitVideo />
   <HomeFaq />
   <ChefTable />
   <CraftChapter />

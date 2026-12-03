@@ -253,21 +253,21 @@
 
 :root {
   color-scheme: light;
-  --surface: #f4f6fa;
-  --app-bg: #dfe6ef;
-  --app-bg-subtle: #e6ecf3;
-  --app-bg-muted: #d0dae7;
-  --app-border-subtle: #a7b5c8;
-  --app-border-strong: #71839b;
-  --app-text: #1c2b41;
-  --app-text-secondary: #3c4e65;
-  --app-text-tertiary: #495c73;
-  --primary: #0f766e;
-  --primary-dark: #115e59;
-  --primary-light: #d6eee9;
-  --accent: #115e59;
-  --accent-light: #d6eee9;
-  --accent-dark: #115e59;
+  --surface: #fffdf7;
+  --app-bg: #f6f3ea;
+  --app-bg-subtle: #efede2;
+  --app-bg-muted: #e4e0d2;
+  --app-border-subtle: #c7c2af;
+  --app-border-strong: #898776;
+  --app-text: #202e27;
+  --app-text-secondary: #47544c;
+  --app-text-tertiary: #596358;
+  --primary: #285642;
+  --primary-dark: #204633;
+  --primary-light: #dce8da;
+  --accent: #204633;
+  --accent-light: #dce8da;
+  --accent-dark: #204633;
   --success: #047857;
   --success-text: #166534;
   --warning: #8a5a00;
@@ -276,19 +276,19 @@
   --warning-text: #734410;
   --warning-bg: #f8e5c9;
   --info: #0369a1;
-  --ink: #1c2b41;
+  --ink: #202e27;
   --ct-paper: var(--surface);
   --ct-linen: var(--app-bg-subtle);
   --ct-ink: var(--app-text);
   --ct-ink-2: var(--app-text-secondary);
   --ct-ink-3: var(--app-text-tertiary);
-  --ct-black: #131b29;
+  --ct-black: #152b24;
   /* Keep existing book components on the shared charcoal-and-teal palette. */
   --ct-orange: var(--accent);
   --ct-orange-ink: var(--accent);
   --ct-action: var(--primary);
   --ct-action-text: #ffffff;
-  --ct-secondary-action: #1c2b41;
+  --ct-secondary-action: #202e27;
   --ct-on-accent: #ffffff;
   --ct-ease: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -340,26 +340,26 @@
 
 .dark {
   color-scheme: dark;
-  --surface: #273347;
-  --app-bg: #1a2231;
-  --app-bg-subtle: #303e54;
-  --app-bg-muted: #3b4c64;
-  --app-border-subtle: #53647b;
-  --app-border-strong: #8292a9;
-  --app-text: #f1f5fb;
-  --app-text-secondary: #d0dced;
-  --app-text-tertiary: #bac9dd;
-  --primary-light: #173f42;
-  --accent: #5eead4;
-  --accent-light: #173f42;
-  --accent-dark: #5eead4;
+  --surface: #23362d;
+  --app-bg: #16251f;
+  --app-bg-subtle: #304338;
+  --app-bg-muted: #405548;
+  --app-border-subtle: #566c5e;
+  --app-border-strong: #859b89;
+  --app-text: #f6f3e8;
+  --app-text-secondary: #d9ded0;
+  --app-text-tertiary: #bdcbbb;
+  --primary-light: #273f33;
+  --accent: #dec48e;
+  --accent-light: #273f33;
+  --accent-dark: #dec48e;
   --error-text: #fecaca;
   --success-text: #86efac;
   --warning-text: #fcd34d;
   --warning-bg: #453419;
-  --ct-secondary-action: #303e54;
+  --ct-secondary-action: #304338;
   --ct-on-accent: #102b2b;
-  --indigo-50: #173f42;
+  --indigo-50: #273f33;
   --indigo-100: #1c4e50;
   --indigo-200: #428782;
 }
@@ -2656,24 +2656,24 @@
     color: var(--app-text);
   }
   .ct-black {
-    --surface: #202d40;
-    --app-bg: #131b29;
-    --app-bg-subtle: #273347;
-    --app-bg-muted: #303e54;
-    --app-border-subtle: #53647b;
-    --app-border-strong: #8292a9;
-    --app-text: #f1f5fb;
-    --app-text-secondary: #d0dced;
-    --app-text-tertiary: #bac9dd;
-    --accent: #5eead4;
+    --surface: #21372d;
+    --app-bg: #152b24;
+    --app-bg-subtle: #23362d;
+    --app-bg-muted: #304338;
+    --app-border-subtle: #566c5e;
+    --app-border-strong: #859b89;
+    --app-text: #f6f3e8;
+    --app-text-secondary: #d9ded0;
+    --app-text-tertiary: #bdcbbb;
+    --accent: #dec48e;
     --ct-paper: var(--surface);
     --ct-ink: var(--app-text);
     --ct-ink-2: var(--app-text-secondary);
     --ct-ink-3: var(--app-text-tertiary);
-    --ct-orange: #5eead4;
-    --ct-orange-ink: #5eead4;
+    --ct-orange: #dec48e;
+    --ct-orange-ink: #dec48e;
     --ct-on-accent: #102b2b;
-    --ct-secondary-action: #303e54;
+    --ct-secondary-action: #304338;
     --warning-bg: #453419;
     --warning-text: #fcd34d;
     color-scheme: dark;
@@ -2695,6 +2695,7 @@
   }
   /* Thai headlines: a light lead-in and a medium keyword (see Headline.svelte). */
   .ct-h2 {
+    font-family: var(--font-display);
     color: var(--app-text);
     font-size: clamp(1.9rem, 1.15rem + 2.5vw, 3.15rem);
     font-weight: 300;
@@ -2713,8 +2714,8 @@
   }
   .ct-label::before {
     content: '';
-    width: 1.75rem;
-    height: 2px;
+    width: 2.5rem;
+    height: 1px;
     background: var(--ct-orange);
   }
 

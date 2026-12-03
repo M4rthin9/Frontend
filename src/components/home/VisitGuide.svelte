@@ -1,17 +1,12 @@
 <script lang="ts">
   import ArrowRight from '@lucide/svelte/icons/arrow-right';
-  import CalendarDays from '@lucide/svelte/icons/calendar-days';
-  import UtensilsCrossed from '@lucide/svelte/icons/utensils-crossed';
-  import Search from '@lucide/svelte/icons/search';
-  import Check from '@lucide/svelte/icons/check';
-  import { t } from '../../lib/i18n/i18n.svelte';
-  import { navigate } from '../../lib/router.svelte';
-  import { ui } from '../../lib/store/ui.svelte';
+  import { t, tc } from '../../lib/i18n/i18n.svelte';
+  import { PRICE_CHILD_5_8, PRICE_PER_PERSON } from '../../lib/store/booking.svelte';
   import EntryGuide from '../status/EntryGuide.svelte';
 
-  const bookingOpen = $derived(ui.publicSettings.bookingWindow.open);
-  const tableClosed = $derived(!ui.tableBookingOpen);
   const shortcuts = $derived([
+    { id: 'reservation-overview', label: t('ctChDates') },
+    { id: 'home-status', label: t('btnStatus') },
     { id: 'home-visit-video', label: t('visVideoWatch') },
     { id: 'home-steps', label: t('ctChSteps') },
     { id: 'home-table', label: t('price') },
@@ -44,59 +39,26 @@
       </nav>
     </div>
 
-    <div class="options">
-      <article class="option option-featured">
-        <div class="option-top">
-          <CalendarDays size={24} aria-hidden="true" /><span class="availability"
-            >{bookingOpen ? t('homeStatusBookingOpen') : t('homeStatusBookingClosed')}</span
-          >
-        </div>
-        <h3>{t('guideVisitTitle')}</h3>
-        <p>{t('guideVisitDesc')}</p>
-        <button type="button" class="ct-btn ct-btn-orange reservation-button" onclick={() => navigate('booking')}
-          >{t('homeCtaVisit')}<ArrowRight size={22} aria-hidden="true" /></button
-        >
+    <div class="essentials">
+      <article>
+        <h3>{t('guidePrepareTitle')}</h3>
+        <p>{t('guidePrepareDesc')}</p>
       </article>
-      <article class="option">
-        <div class="option-top">
-          <UtensilsCrossed size={24} aria-hidden="true" />{#if tableClosed}<span class="availability"
-              >{ui.tableBookingScheduled ? t('tblCountdownTitle') : t('tblClosedTitle')}</span
-            >{/if}
-        </div>
-        <h3>{t('guideTableTitle')}</h3>
-        <p>{t('guideTableDesc')}</p>
-        <button type="button" class="ct-btn ct-btn-orange reservation-button" onclick={() => navigate('table-booking')}
-          >{t('btnTableBook')}<ArrowRight
-            size={22}
-            aria-hidden="true"
-          /></button
-        >
+      <article>
+        <h3>{t('guideArrivalTitle')}</h3>
+        <p>{t('guideArrivalDesc')}</p>
       </article>
-      <article class="option option-status">
-        <div class="option-top"><Search size={24} aria-hidden="true" /></div>
-        <h3>{t('guideStatusTitle')}</h3>
-        <p>{t('guideStatusDesc')}</p>
-        <button type="button" class="ct-btn ct-btn-ink" onclick={() => navigate('status')}
-          >{t('btnStatus')}<ArrowRight size={18} aria-hidden="true" /></button
-        >
+      <article>
+        <h3>{t('price')}</h3>
+        <dl>
+          {#each ['homePriceAdult', 'homePricePrisoner', 'homePriceChild58', 'homePriceChildU5'] as key (key)}
+            <div>
+              <dt>{t(key)}</dt>
+              <dd>{key === 'homePriceChildU5' ? t('homePriceFree') : tc('homePriceBaht', { n: key === 'homePriceChild58' ? PRICE_CHILD_5_8 : PRICE_PER_PERSON })}</dd>
+            </div>
+          {/each}
+        </dl>
       </article>
-    </div>
-
-    <div class="prepare">
-      <div>
-        <Check size={20} aria-hidden="true" />
-        <div>
-          <h3>{t('guidePrepareTitle')}</h3>
-          <p>{t('guidePrepareDesc')}</p>
-        </div>
-      </div>
-      <div>
-        <Check size={20} aria-hidden="true" />
-        <div>
-          <h3>{t('guideArrivalTitle')}</h3>
-          <p>{t('guideArrivalDesc')}</p>
-        </div>
-      </div>
     </div>
     <div style="margin-top:24px"><EntryGuide /></div>
   </div>
@@ -150,104 +112,22 @@
     font-size: 0.85rem;
     cursor: pointer;
   }
-  .options {
+  .essentials {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-top: 2.5rem;
-  }
-  .option {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    padding: clamp(1.25rem, 2.5vw, 2rem);
-    background: var(--surface);
-    border: 1px solid var(--app-border-subtle);
-    border-radius: 1rem;
-    box-shadow: 0 12px 36px -26px #6e422d55;
-  }
-  .option-featured {
-    border-top: 3px solid var(--ct-orange);
-    background: var(--surface);
-  }
-  .option-status {
-    background: var(--ct-linen);
-  }
-  .option-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    width: 100%;
-    min-height: 2rem;
-    color: var(--ct-orange-ink);
-  }
-  .availability {
-    max-width: 80%;
-    border-radius: 99px;
-    padding: 0.3rem 0.65rem;
-    background: var(--app-bg-subtle);
-    border: 1px solid var(--app-border-subtle);
-    font-size: 0.75rem;
-    color: var(--ct-ink-2);
-  }
-  .option h3 {
-    margin-top: 1.5rem;
-    font-size: 1.3rem;
-    font-weight: 500;
-    line-height: 1.4;
-    text-wrap: balance;
-  }
-  .option p {
-    margin: 0.75rem 0 1.5rem;
-    color: var(--ct-ink-2);
-    line-height: 1.75;
-  }
-  .option button {
-    margin-top: auto;
-    width: 100%;
-    justify-content: space-between;
-    text-align: left;
-    gap: 0.75rem;
-    white-space: normal;
-  }
-  .prepare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1fr 1fr 1.15fr;
     margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--app-border-subtle);
+    padding-block: 1.6rem;
+    border-block: 1px solid var(--app-border-subtle);
   }
-  .option .reservation-button {
-    min-height: 4.5rem;
-    padding: 1rem 1.25rem;
-    border-radius: 0.85rem;
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1.5;
-  }
-  .reservation-button :global(svg) { flex-shrink: 0; }
-  .prepare > div {
-    display: flex;
-    align-items: start;
-    gap: 0.75rem;
-  }
-  .prepare :global(svg) {
-    color: var(--ct-orange-ink);
-    flex-shrink: 0;
-    margin-top: 0.15rem;
-  }
-  .prepare h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  .prepare p {
-    font-size: 0.9rem;
-    line-height: 1.7;
-    margin-top: 0.4rem;
-    color: var(--ct-ink-2);
-  }
+  article { padding-inline: clamp(1rem, 2.5vw, 2.25rem); }
+  article:first-child { padding-left: 0; }
+  article:last-child { padding-right: 0; }
+  article + article { border-left: 1px solid var(--app-border-subtle); }
+  article h3, h2 { font-family: var(--font-display); }
+  article h3 { font-size: 1.35rem; font-weight: 600; }
+  article p, dl { margin-top: 0.75rem; color: var(--ct-ink-2); line-height: 1.65; }
+  dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.25rem; }
+  dd { white-space: nowrap; color: var(--app-text); font-weight: 500; }
   button:focus-visible {
     outline: 2px solid var(--ct-orange-ink);
     outline-offset: 4px;
@@ -259,21 +139,12 @@
     }
   }
   @media (max-width: 767px) {
-    .options,
-    .prepare {
-      grid-template-columns: 1fr;
-    }
-    .guide {
-      padding-inline: 1rem;
-    }
-    .option h3 {
-      margin-top: 1rem;
-    }
-    .prepare {
-      gap: 1.25rem;
-    }
+    .guide { padding-inline: 1.25rem; }
+    .essentials { grid-template-columns: 1fr; padding-block: 0; }
+    article { padding: 1.25rem 0; }
+    article + article { border: 0; border-top: 1px solid var(--app-border-subtle); }
   }
   :global(.home-book > section[id]) {
-    scroll-margin-top: 2rem;
+    scroll-margin-top: 5rem;
   }
 </style>
