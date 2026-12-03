@@ -13,13 +13,11 @@
   let {
     booking,
     onpaid = () => {},
-    onsubmitted = () => {},
     onpending = () => {},
     oncancel = () => {},
   }: {
     booking: PublicReservation;
     onpaid?: () => void;
-    onsubmitted?: () => void;
     onpending?: () => void;
     oncancel?: () => void;
   } = $props();
@@ -245,7 +243,6 @@
         base64Data,
         ...(booking.visManaged ? { visitorId: ownerDocument } : {}),
       });
-      onsubmitted();
       progress = 70;
       if (pendingVerification) { progress = 100; onpending(); return; }
 
@@ -287,13 +284,6 @@
     <CreditCard class="h-5 w-5 text-[var(--accent)]" />{t('paymentTitle')}
   </div>
 
-  <section class="mb-4 rounded-xl border border-current/20 bg-background-subtle p-4 text-sm leading-relaxed text-text-primary" aria-labelledby="payment-terms-title">
-    <h3 id="payment-terms-title" class="mb-1 font-semibold">{t('cafePaymentTermsTitle')}</h3>
-    <p>{t('cafePaymentTermsText')}</p>
-    {#if !(booking.bookingType === 'table' || booking.ref.startsWith('TBL-'))}
-      <p class="mt-1">{t('cafePaymentTermsFood')}</p>
-    {/if}
-  </section>
   <div class="pay-bank-card border-t-2 border-[var(--accent)]">
     <div class="promptpay-tag flex items-center justify-center gap-2">
       <QrCode class="h-4 w-4" />{t('promptpayTag')}
